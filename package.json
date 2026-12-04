@@ -1,0 +1,36 @@
+{
+  "name": "graphile-lifecycle",
+  "version": "1.0.0",
+  "description": "Clean-room production lifecycle toolkit for Postgres job-queue runners: bounded graceful shutdown, guarded run settlement, a concurrent-safe interrupted-run reaper and deployment guards.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Mateo Cafferata",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    "./lifecycle": "./src/lifecycle.mjs",
+    "./interrupted": "./src/interrupted.mjs",
+    "./sweep": "./src/sweep.mjs",
+    "./guards": "./src/guards.mjs",
+    "./memory-db": "./src/memory-db.mjs"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "FAILURE_MODES.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/lifecycle.test.mjs",
+    "mutation-test": "node tests/mutation-test.mjs"
+  },
+  "keywords": [
+    "postgres",
+    "job-queue",
+    "graceful-shutdown",
+    "reaper",
+    "compare-and-set",
+    "zero-dependencies"
+  ]
+}
